@@ -154,7 +154,7 @@ function printSubscriptions($subscriptions, $sort, $categories, $members, $i18n,
 {
     if ($sort === "price") {
         usort($subscriptions, function ($a, $b) {
-            return $a['price'] < $b['price'] ? 1 : -1;
+            return $b['monthly_price'] <=> $a['monthly_price'];
         });
         if ($disabledToBottom === 'true') {
             usort($subscriptions, function ($a, $b) {
